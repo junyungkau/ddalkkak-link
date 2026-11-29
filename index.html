@@ -138,6 +138,36 @@
   .desc{ margin-top:8px; font-size:15px; color:var(--muted); font-weight:500; line-height:1.6; }
   .desc b{ color:var(--ink); font-weight:700; }
 
+  /* how operators use AI */
+  .howto{ margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+  .htabs{ display:flex; border-bottom:1px solid var(--line); background:#FAFBFD; }
+  .htab{ flex:1; font:inherit; font-size:15px; font-weight:800; color:var(--muted); background:none; border:0; padding:14px 6px 13px; cursor:pointer; border-bottom:3px solid transparent; }
+  .htab.on{ color:var(--navy); border-bottom-color:var(--blue); background:#fff; }
+  .hpanel{ padding:16px 16px 18px; }
+  .sit, .got{ font-size:14.5px; font-weight:600; line-height:1.55; border-radius:12px; padding:11px 13px; }
+  .sit{ background:var(--bg); }
+  .got{ margin-top:14px; background:var(--navy); color:#fff; }
+  .sit b, .got b{ display:inline-block; font-size:12px; font-weight:800; margin-right:6px; padding:2px 8px; border-radius:999px; background:var(--blue); color:#fff; vertical-align:1px; }
+  .hstep{ display:grid; grid-template-columns:30px 1fr; gap:10px; margin-top:16px; }
+  .hno{ width:30px; height:30px; border-radius:9px; background:var(--blue-soft); color:var(--blue); font-family:var(--mono); font-weight:700; font-size:14px; display:grid; place-items:center; }
+  .ht{ font-size:16px; font-weight:800; letter-spacing:-.03em; padding-top:4px; }
+  .skills{ display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  .skills span{ font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:999px; background:#EBEEF4; color:var(--navy); }
+  .prompt{ position:relative; margin-top:8px; background:#0B1430; color:#DCE3FF; border-radius:12px; padding:12px 13px 40px; }
+  .prompt p{ font-size:13.5px; line-height:1.65; font-weight:500; }
+  .prompt p::before{ content:"프롬프트"; display:block; font-size:11px; font-weight:800; color:var(--blue-2); margin-bottom:4px; }
+  .pcopy{ position:absolute; right:10px; bottom:9px; font:inherit; font-size:12px; font-weight:800; color:#fff; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:8px; padding:4px 10px; cursor:pointer; }
+  .pcopy:hover{ background:rgba(255,255,255,.24); }
+  .hnote{ margin-top:10px; font-size:12.5px; color:var(--muted); font-weight:500; line-height:1.6; }
+
+  /* compact demos */
+  .mini{ margin-top:14px; display:grid; gap:8px; }
+  .mini a{ display:flex; align-items:center; gap:12px; text-decoration:none; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+  .mini a:hover{ border-color:var(--blue); }
+  .mini .t{ font-size:15px; font-weight:800; letter-spacing:-.03em; }
+  .mini .s{ font-size:12.5px; color:var(--muted); font-weight:500; }
+  .mini .go{ margin-left:auto; font-size:12.5px; font-weight:800; color:var(--blue); white-space:nowrap; }
+
   /* majors */
   .majors{ margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .major{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 15px 15px; }
@@ -385,6 +415,107 @@
     <div class="stat"><b>평일</b><span>오후 · 요일 조율</span></div>
   </div>
 
+  <!-- how operators use AI -->
+  <section class="block" id="howto">
+    <div class="reveal">
+      <p class="eyebrow">HOW WE USE AI</p>
+      <h2>운영진은 시험기간에<br>AI 하나로 이렇게 해요</h2>
+      <p class="desc">프롬프트 그대로 복사해서 써보세요. 과제를 대신 쓰게 하는 게 아니라, <b>정리·이해·검토를 빠르게</b> 하는 법이에요.</p>
+    </div>
+    <div class="howto reveal">
+      <div class="htabs" role="tablist">
+        <button class="htab on" type="button" role="tab" aria-selected="true" data-tab="exam">시험기간</button>
+        <button class="htab" type="button" role="tab" aria-selected="false" data-tab="report">보고서 과제</button>
+        <button class="htab" type="button" role="tab" aria-selected="false" data-tab="team">조별 발표</button>
+      </div>
+      <div class="hpanel" id="hp-exam" role="tabpanel">
+        <div class="sit"><b>상황</b> 시험 1주 전, 강의자료 PDF가 10개 넘게 쌓였을 때</div>
+        <div class="hstep">
+          <div class="hno">1</div>
+          <div class="hbody">
+            <div class="ht">과목별로 자료 모아두기</div>
+            <div class="skills"><span>프로젝트 (자료 묶기)</span><span>파일 업로드</span></div>
+            <div class="prompt"><p>이 프로젝트는 [과목명] 중간고사 대비용이야. 앞으로는 첨부한 강의자료 안에서만 답하고, 근거가 된 슬라이드 번호를 같이 알려줘.</p><button class="pcopy" type="button">복사</button></div>
+          </div>
+        </div>
+        <div class="hstep">
+          <div class="hno">2</div>
+          <div class="hbody">
+            <div class="ht">요약 + 예상 문제 뽑기</div>
+            <div class="skills"><span>표 정리</span></div>
+            <div class="prompt"><p>7~12주차 자료에서 시험에 나올 만한 개념을 중요도 순으로 표로 정리해줘. 개념마다 한 줄 정의, 헷갈리는 포인트, 예상 문제 2개(객관식 1개, 서술형 1개). 정답과 해설은 표 아래에 따로 모아줘.</p><button class="pcopy" type="button">복사</button></div>
+          </div>
+        </div>
+        <div class="hstep">
+          <div class="hno">3</div>
+          <div class="hbody">
+            <div class="ht">퀴즈 페이지로 만들기</div>
+            <div class="skills"><span>아티팩트 (바로 쓰는 페이지)</span><span>바이브 코딩</span></div>
+            <div class="prompt"><p>방금 만든 예상 문제로 풀어볼 수 있는 퀴즈 웹페이지 만들어줘. 틀린 문제만 다시 나오게 하고, 마지막에 내가 약한 개념을 정리해줘.</p><button class="pcopy" type="button">복사</button></div>
+          </div>
+        </div>
+        <div class="got"><b>결과</b> 개념 요약표 · 예상 문제 · 틀린 것만 다시 나오는 퀴즈 페이지</div>
+      </div>
+      <div class="hpanel" id="hp-report" role="tabpanel" hidden>
+        <div class="sit"><b>상황</b> 설문·실험 데이터로 보고서를 써야 할 때</div>
+        <div class="hstep">
+          <div class="hno">1</div>
+          <div class="hbody">
+            <div class="ht">데이터 정리 + 차트</div>
+            <div class="skills"><span>파일 업로드</span><span>엑셀 만들기</span></div>
+            <div class="prompt"><p>첨부한 설문 결과(CSV)를 정리해서 보고서에 넣을 차트 3개와 요약 표를 엑셀 파일로 만들어줘. 차트마다 한 문장 해석도 붙여줘.</p><button class="pcopy" type="button">복사</button></div>
+          </div>
+        </div>
+        <div class="hstep">
+          <div class="hno">2</div>
+          <div class="hbody">
+            <div class="ht">목차·논리 잡기</div>
+            <div class="skills"><span>워드 만들기</span></div>
+            <div class="prompt"><p>과제 안내문(첨부) 기준으로 보고서 목차를 잡아줘. 절마다 들어갈 핵심 주장과 근거로 쓸 데이터를 표시하고, 내가 직접 써야 하는 부분은 비워둬.</p><button class="pcopy" type="button">복사</button></div>
+          </div>
+        </div>
+        <div class="hstep">
+          <div class="hno">3</div>
+          <div class="hbody">
+            <div class="ht">제출 전 셀프 검토</div>
+            <div class="skills"><span>피드백</span></div>
+            <div class="prompt"><p>내가 쓴 초안이야. 채점 기준(첨부)에 비춰서 빠진 부분, 논리가 약한 문단, 근거 없는 주장을 표시해줘. 직접 고쳐 쓰지는 말고 이유만 알려줘.</p><button class="pcopy" type="button">복사</button></div>
+          </div>
+        </div>
+        <div class="got"><b>결과</b> 차트가 들어간 엑셀 · 보고서 목차 · 채점 기준 체크리스트</div>
+      </div>
+      <div class="hpanel" id="hp-team" role="tabpanel" hidden>
+        <div class="sit"><b>상황</b> 조별과제 발표 3일 전</div>
+        <div class="hstep">
+          <div class="hno">1</div>
+          <div class="hbody">
+            <div class="ht">역할·일정 나누기</div>
+            <div class="skills"><span>아티팩트 (바로 쓰는 페이지)</span><span>바이브 코딩</span></div>
+            <div class="prompt"><p>4명이 3일 안에 발표를 준비해야 해. 자료조사·PPT·대본·발표 역할을 나누고, 하루 단위 체크리스트 페이지로 만들어줘. 체크하면 표시가 남게.</p><button class="pcopy" type="button">복사</button></div>
+          </div>
+        </div>
+        <div class="hstep">
+          <div class="hno">2</div>
+          <div class="hbody">
+            <div class="ht">슬라이드 뼈대 만들기</div>
+            <div class="skills"><span>파일 업로드</span><span>PPT 만들기</span></div>
+            <div class="prompt"><p>우리 조 보고서(첨부)로 10장짜리 발표 슬라이드 만들어줘. 장마다 제목, 핵심 문장 1개, 넣을 차트나 그림을 제안하고, 발표자 3명으로 나눠줘.</p><button class="pcopy" type="button">복사</button></div>
+          </div>
+        </div>
+        <div class="hstep">
+          <div class="hno">3</div>
+          <div class="hbody">
+            <div class="ht">예상 질문 대비</div>
+            <div class="skills"><span>표 정리</span></div>
+            <div class="prompt"><p>교수님 입장에서 이 발표에 할 만한 질문 5개랑, 30초 안에 답할 수 있는 답변을 정리해줘.</p><button class="pcopy" type="button">복사</button></div>
+          </div>
+        </div>
+        <div class="got"><b>결과</b> 역할 체크리스트 페이지 · 슬라이드 초안 · 예상 질문 리스트</div>
+      </div>
+    </div>
+    <p class="hnote">※ 기능 이름은 Claude 기준이에요. ChatGPT·Gemini에도 비슷한 기능이 있어요. 수업마다 AI 사용 규정이 다르니 꼭 확인하세요.</p>
+  </section>
+
   <!-- majors -->
   <section class="block" id="majors">
     <div class="reveal">
@@ -406,64 +537,14 @@
   <section class="block" id="demo">
     <div class="reveal">
       <p class="eyebrow">DEMO</p>
-      <h2>말로는 안 믿기실 테니까</h2>
-      <p class="desc">과제·학교생활에 바로 쓰는 도구들이에요. 운영진이 이 커리큘럼대로 직접 만들었어요.<br><b>2회차면 이 정도는 직접 만들어요.</b> 눌러서 써보세요.</p>
+      <h2>운영진이 만든 도구 체험</h2>
+      <p class="desc">1회차·2회차 수준으로 만든 도구예요. 눌러서 바로 써보세요.</p>
     </div>
-
-    <a class="demo reveal" href="https://vibe-code-tawny.vercel.app/" target="_blank" rel="noopener">
-      <div class="demo-head">
-        <span class="ic"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="#2F54FF" stroke-width="2.2" stroke-linejoin="round"><rect x="2.5" y="4.5" width="17" height="13" rx="2.5"/><path d="M3.5 6 L11 12 L18.5 6" stroke-linecap="round"/></svg></span>
-        <div><div class="t">클릭 공손 번역기</div><div class="s">하고 싶은 말을 교수님께 보낼 메일로</div></div>
-        <span class="go">써보기 →</span>
-      </div>
-      <div class="io">
-        <div class="lbl">입력</div>
-        <div class="in">교수님 저 이번 과제 하루만 늦게 내도 돼요? 알바가 갑자기 잡혀서 못했어요</div>
-        <div class="arrow">클릭 한 번</div>
-        <div class="out mail" id="out-polish">
-          <p><b>제목: 과제 제출 기한 연장 요청</b></p>
-          <p>안녕하세요, 교수님. 저는 [학과]의 [이름]입니다. 이번 과제 제출이 지연될 수 있어 하루 연장을 요청드립니다. 갑작스런 알바 일정으로 과제에 충분히 시간을 할애하지 못했습니다. 교수님의 이해와 허락을 부탁드립니다. 감사합니다.</p>
-        </div>
-      </div>
-    </a>
-
-    <a class="demo reveal" href="https://vibe-code2.vercel.app/" target="_blank" rel="noopener">
-      <div class="demo-head">
-        <span class="ic"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="#2F54FF" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="5" x2="19" y2="5"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="17" x2="13" y2="17"/></svg></span>
-        <div><div class="t">클릭 3줄 요약기</div><div class="s">긴 공지·기사·강의자료를 3줄로</div></div>
-        <span class="go">써보기 →</span>
-      </div>
-      <div class="io">
-        <div class="lbl">입력</div>
-        <div class="in">2026학년도 2학기 중간고사 기간 도서관 운영 시간 변경 안내입니다. 중간고사 기간인 10월 19일(월)부터 … (공지 전문 약 400자)</div>
-        <div class="arrow">클릭 한 번</div>
-        <div class="out" id="out-summary">
-          <ol>
-            <li>중간고사 기간(10/19~10/30) 중앙도서관 열람실 24시간 개방.</li>
-            <li>오전 6시~7시 청소로 이용 제한, 그룹스터디룸은 1인 1일 2시간 예약.</li>
-            <li>음식물 금지, 뚜껑 음료만 허용. 좌석 맡기 적발 시 1주일 배정 제한.</li>
-          </ol>
-          <div class="kw"><span>#중간고사</span><span>#열람실</span><span>#24시간</span><span>#그룹스터디룸</span><span>#음식물 금지</span></div>
-        </div>
-      </div>
-    </a>
-
-    <a class="demo reveal" href="https://vibecode3-nine.vercel.app/" target="_blank" rel="noopener">
-      <div class="demo-head">
-        <span class="ic"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="#2F54FF" stroke-width="2.2" stroke-linejoin="round"><rect x="2.5" y="3.5" width="17" height="15" rx="2.5"/><circle cx="8" cy="9" r="1.8" fill="#2F54FF" stroke="none"/><path d="M3 16 L9 11.5 L13 14.5 L16 12 L19 14.5" stroke-linecap="round"/></svg></span>
-        <div><div class="t">클릭 이미지 공방</div><div class="s">행사 배너·발표 표지 이미지 생성</div></div>
-        <span class="go">써보기 →</span>
-      </div>
-      <div class="io">
-        <div class="lbl">입력</div>
-        <div class="in">대학교 가을 축제 부스 홍보 배너, 파란 하늘과 단풍</div>
-        <div class="arrow">스타일·비율 고르고 클릭 한 번</div>
-        <div class="out">
-          <img class="gen" src="demo-festival.jpg" width="640" height="640" loading="lazy" alt="AI가 그린 가을 축제 배너 배경: 파란 하늘과 단풍잎">
-          <p style="margin-top:8px;color:var(--muted)">글자 없는 배경이라 제목만 올리면 배너 완성.</p>
-        </div>
-      </div>
-    </a>
+    <div class="mini reveal">
+      <a href="https://vibe-code2.vercel.app/" target="_blank" rel="noopener"><span class="ic"><svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#2F54FF" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="5" x2="19" y2="5"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="17" x2="13" y2="17"/></svg></span><div><div class="t">클릭 3줄 요약기</div><div class="s">긴 공지·강의자료를 3줄로</div></div><span class="go">써보기 →</span></a>
+      <a href="https://vibe-code-tawny.vercel.app/" target="_blank" rel="noopener"><span class="ic"><svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#2F54FF" stroke-width="2.2" stroke-linejoin="round"><rect x="2.5" y="4.5" width="17" height="13" rx="2.5"/><path d="M3.5 6 L11 12 L18.5 6" stroke-linecap="round"/></svg></span><div><div class="t">클릭 공손 번역기</div><div class="s">하고 싶은 말을 교수님 메일로</div></div><span class="go">써보기 →</span></a>
+      <a href="https://vibecode3-nine.vercel.app/" target="_blank" rel="noopener"><span class="ic"><svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#2F54FF" stroke-width="2.2" stroke-linejoin="round"><rect x="2.5" y="3.5" width="17" height="15" rx="2.5"/><circle cx="8" cy="9" r="1.8" fill="#2F54FF" stroke="none"/><path d="M3 16 L9 11.5 L13 14.5 L16 12 L19 14.5" stroke-linecap="round"/></svg></span><div><div class="t">클릭 이미지 공방</div><div class="s">행사 배너·발표 표지 이미지</div></div><span class="go">써보기 →</span></a>
+    </div>
   </section>
 
   <!-- curriculum -->
@@ -642,6 +723,25 @@
       nameEl.classList.toggle('filled', !!name);
       stamp.classList.toggle('on', !!name);
       cta.textContent = name ? name + '님, 수강신청 하러 가기 →' : '지원서 작성하기 · 3분';
+    });
+  })();
+
+  // how-we-use-AI tabs + prompt copy
+  (function () {
+    var tabs = document.querySelectorAll('.htab');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (o) { o.classList.toggle('on', o === t); o.setAttribute('aria-selected', o === t ? 'true' : 'false'); });
+        document.querySelectorAll('.hpanel').forEach(function (p) { p.hidden = p.id !== 'hp-' + t.dataset.tab; });
+      });
+    });
+    document.querySelectorAll('.pcopy').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var text = b.parentNode.querySelector('p').textContent;
+        var done = function () { b.textContent = '복사됨'; setTimeout(function () { b.textContent = '복사'; }, 1500); };
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done);
+        else { var a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); done(); }
+      });
     });
   })();
 
