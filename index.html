@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>원클릭 유니온 — 코딩 몰라도 지원 가능한 개발자 공채</title>
-<meta name="description" content="수도권 대학생 바이브 코딩 연합 동아리 원클릭 유니온 추가 기수 모집 중 (겨울방학 참여 가능). AI한테 말로 시켜서 6번의 모임으로 내 서비스를 배포까지.">
+<title>원클릭 유니온 — 전공 상관없이 듣는 교양필수, 바이브 코딩</title>
+<meta name="description" content="경영·마케팅·공대·인문 누구나. 코딩 몰라도 AI한테 말로 시켜서 과제·전공에 쓰는 나만의 도구를 만드는 수도권 대학생 연합 동아리. 추가 기수 모집 중 (겨울방학 참여 가능).">
 <meta name="theme-color" content="#0E1B3D">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oneclick-link.vercel.app/">
-<meta property="og:title" content="원클릭 유니온 | 코딩 몰라도 지원 가능한 개발자 공채">
-<meta property="og:description" content="수도권 대학생 바이브 코딩 연합 동아리 · 추가 기수 모집 중. 6번의 모임으로 내 서비스를 배포까지.">
+<meta property="og:title" content="원클릭 유니온 | 전공 상관없이 듣는 교양필수, 바이브 코딩">
+<meta property="og:description" content="코딩 몰라도 OK. 과제·전공에 쓰는 나만의 AI 도구를 말로 만들어요. 수도권 대학생 연합 동아리 · 추가 기수 모집 중.">
 <meta property="og:image" content="https://oneclick-link.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -69,34 +69,33 @@
   .lead{ margin-top:18px; font-size:16px; line-height:1.65; color:#C3CBE3; font-weight:500; }
   .lead b{ color:#fff; font-weight:700; }
 
-  .badge-stage{ position:relative; height:384px; margin-top:12px; }
-  .lanyard{ position:absolute; left:50%; top:0; width:180px; height:86px; transform:translateX(-50%); -webkit-mask-image:linear-gradient(180deg,transparent,#000 55%); mask-image:linear-gradient(180deg,transparent,#000 55%); }
-  .badge{
-    position:absolute; left:50%; top:74px; width:208px; margin-left:-104px;
-    background:#fff; color:var(--navy); border-radius:20px; overflow:hidden;
-    box-shadow:0 40px 60px -24px rgba(0,0,0,.6);
-    display:flex; flex-direction:column; align-items:center;
-    transform-origin:50% 0; transform:rotate(5deg);
+  .reg-stage{ position:relative; margin:28px 0 22px; display:flex; justify-content:center; }
+  .reg{
+    position:relative; width:300px; background:#fff; color:var(--navy); border-radius:18px;
+    padding:16px 18px 14px; transform:rotate(-2deg);
+    box-shadow:0 36px 60px -26px rgba(0,0,0,.65);
   }
-  .badge.swing{ animation:swing 1.6s cubic-bezier(.3,.6,.3,1) both; }
-  @keyframes swing{
-    0%{ transform:rotate(16deg); } 30%{ transform:rotate(-3deg); } 55%{ transform:rotate(9deg); }
-    78%{ transform:rotate(4deg); } 100%{ transform:rotate(5deg); }
+  .reg-top{ display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:2px solid var(--navy); }
+  .reg-top .mark{ width:30px; height:30px; border-radius:9px; }
+  .reg-top b{ display:block; font-size:16px; font-weight:900; letter-spacing:-.03em; }
+  .reg-top small{ display:block; font-family:var(--mono); font-size:10px; font-weight:700; color:var(--muted); letter-spacing:.06em; margin-top:1px; }
+  .reg dl{ margin-top:4px; }
+  .reg dl > div{ display:grid; grid-template-columns:62px 1fr; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .reg dl > div:last-child{ border-bottom:0; }
+  .reg dt{ font-size:12px; font-weight:800; color:var(--muted); padding-top:1px; }
+  .reg dd{ font-weight:700; letter-spacing:-.02em; }
+  .reg dd .muted{ color:var(--muted); font-weight:500; }
+  .reg .pill{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px 3px; border-radius:999px; background:var(--blue); color:#fff; }
+  .reg .name{ color:#A3ABBE; font-weight:600; font-style:italic; }
+  .reg .name.filled{ color:var(--navy); font-weight:900; font-style:normal; font-size:16px; }
+  .stamp{
+    position:absolute; right:-12px; bottom:14px; width:88px; height:88px; border-radius:50%;
+    border:4px solid #E5484D; color:#E5484D; display:grid; place-items:center; text-align:center;
+    font-size:17px; font-weight:900; line-height:1.15; letter-spacing:-.02em;
+    background:rgba(255,255,255,.55); opacity:0; transform:rotate(-14deg) scale(.4);
+    transition:opacity .2s, transform .35s cubic-bezier(.3,1.6,.5,1);
   }
-  .badge .slot{ margin-top:14px; width:52px; height:9px; border-radius:99px; background:var(--line); }
-  .badge .bbrand{ margin-top:12px; display:flex; align-items:center; gap:7px; font-size:11px; font-weight:800; letter-spacing:.03em; }
-  .badge .bbrand .mark{ width:20px; height:20px; border-radius:6px; }
-  .badge .photo{ margin-top:12px; width:86px; height:98px; border-radius:12px; background:var(--blue-soft); overflow:hidden; }
-  .badge .name{
-    margin-top:12px; max-width:180px; padding:0 8px;
-    font-size:22px; font-weight:900; letter-spacing:-.02em; text-align:center;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  }
-  .badge .role{ margin-top:2px; font-size:12.5px; font-weight:700; color:var(--blue); }
-  .badge .code{ margin-top:12px; width:100%; padding:0 24px 9px; display:flex; flex-direction:column; align-items:center; gap:4px; }
-  .badge .bars{ width:100%; height:20px; display:block; }
-  .badge .num{ font-family:var(--mono); font-size:9px; color:var(--muted); letter-spacing:.14em; }
-  .badge .stripe{ width:100%; height:9px; background:var(--blue); }
+  .stamp.on{ opacity:.92; transform:rotate(-14deg) scale(1); }
 
   .try label{ display:block; font-size:13px; font-weight:700; color:var(--blue-2); margin-bottom:8px; }
   .try input{
@@ -138,6 +137,19 @@
   h2{ margin-top:8px; font-size:26px; font-weight:900; letter-spacing:-.045em; line-height:1.3; }
   .desc{ margin-top:8px; font-size:15px; color:var(--muted); font-weight:500; line-height:1.6; }
   .desc b{ color:var(--ink); font-weight:700; }
+
+  /* majors */
+  .majors{ margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .major{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 15px 15px; }
+  .major .mh{ font-size:16px; font-weight:900; letter-spacing:-.03em; }
+  .major ul{ list-style:none; margin-top:8px; }
+  .major li{ position:relative; padding-left:12px; font-size:13.5px; font-weight:600; color:var(--muted); line-height:1.5; }
+  .major li + li{ margin-top:3px; }
+  .major li::before{ content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:2px; background:var(--blue); }
+  .major.all{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .major.all li{ color:#C3CBE3; }
+  .major.all li::before{ background:var(--blue-2); }
+  @media (min-width:560px){ .majors{ grid-template-columns:repeat(3,1fr); } }
 
   /* demos */
   .demo{
@@ -295,7 +307,7 @@
     }
     .hero .col > *{ grid-column:1; }
     .hero .topbar{ grid-column:1 / -1; }
-    .hero .badge-stage{ grid-column:2; grid-row:2 / span 6; margin-top:28px; }
+    .hero .reg-stage{ grid-column:2; grid-row:2 / span 6; margin-top:64px; align-items:flex-start; }
     .hero .try{ margin-top:28px; max-width:440px; }
     .hero .btn-primary, .hero .fine{ max-width:440px; }
     .hero .fine{ text-align:left; }
@@ -316,38 +328,30 @@
       <span class="status"><i></i>추가 기수 모집 중</span>
     </div>
 
-    <p class="kicker">코딩 몰라도 지원 가능한</p>
-    <h1>개발자 공채</h1>
-    <p class="lead">수도권 대학생 <b>바이브 코딩</b> 연합 동아리 원클릭 유니온.<br>AI한테 말로 시켜서,<br><b>6번의 모임으로 내 서비스를 배포</b>까지 해요.</p>
+    <p class="kicker">전공 상관없이 누구나 듣는</p>
+    <h1>교양필수<br>바이브 코딩</h1>
+    <p class="lead">경영·마케팅·공대·인문 누구나. 코딩 몰라도<br>AI한테 <b>말로 시켜서</b> 과제·전공 일에 쓰는<br><b>나만의 도구</b>를 만들어요.</p>
 
-    <div class="badge-stage" aria-hidden="true">
-      <svg class="lanyard" viewBox="0 0 180 86">
-        <polygon points="18,0 44,0 92,78 76,82" fill="#2F54FF"/>
-        <polygon points="136,0 162,0 104,82 88,78" fill="#2440D6"/>
-        <line x1="31" y1="0" x2="84" y2="78" stroke="#fff" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="5 5"/>
-        <line x1="149" y1="0" x2="96" y2="78" stroke="#fff" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="5 5"/>
-        <rect x="74" y="70" width="32" height="22" rx="5" fill="#C9CED8"/>
-        <rect x="81" y="77" width="18" height="7" rx="3" fill="#0E1B3D"/>
-      </svg>
-      <div class="badge swing" id="badge">
-        <div class="slot"></div>
-        <div class="bbrand">
-          <span class="mark"><svg width="10" height="12" viewBox="0 0 22 26"><path d="M2 1 L2 21 L7 16.5 L10.5 24 L14 22.5 L10.5 15 L17.5 15 Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span>
-          ONE-CLICK UNION
+    <div class="reg-stage">
+      <div class="reg" id="reg">
+        <div class="reg-top">
+          <span class="mark"><svg width="14" height="17" viewBox="0 0 22 26" aria-hidden="true"><path d="M2 1 L2 21 L7 16.5 L10.5 24 L14 22.5 L10.5 15 L17.5 15 Z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <div><b>수강신청 내역</b><small>ONE-CLICK UNION · 추가 기수</small></div>
         </div>
-        <div class="photo"><svg width="86" height="98" viewBox="0 0 112 128"><circle cx="56" cy="50" r="22" fill="#B9C6FF"/><path d="M14 128 C16 96 34 82 56 82 C78 82 96 96 98 128 Z" fill="#B9C6FF"/></svg></div>
-        <div class="name" id="badge-name">YOUR NAME</div>
-        <div class="role">바이브 코더 · 2026 하반기</div>
-        <div class="code">
-          <svg class="bars" id="bars" viewBox="0 0 210 26" preserveAspectRatio="none"></svg>
-          <div class="num" id="badge-no">NO. 2026-001</div>
-        </div>
-        <div class="stripe"></div>
+        <dl>
+          <div><dt>과목명</dt><dd>바이브 코딩</dd></div>
+          <div><dt>이수구분</dt><dd><span class="pill">교양필수</span></dd></div>
+          <div><dt>대상</dt><dd>전공 무관 · 수도권 대학생</dd></div>
+          <div><dt>선수과목</dt><dd>없음 <span class="muted">(코딩 몰라도 OK)</span></dd></div>
+          <div><dt>시간</dt><dd>격주 토요일 오후 · 6회</dd></div>
+          <div><dt>수강생</dt><dd class="name" id="reg-name">이름을 입력해 보세요</dd></div>
+        </dl>
+        <div class="stamp" id="stamp" aria-hidden="true">수강<br>확정</div>
       </div>
     </div>
 
     <div class="try">
-      <label for="name-input">사원증에 내 이름 넣어보기</label>
+      <label for="name-input">내 이름으로 수강신청 해보기</label>
       <input id="name-input" type="text" maxlength="10" autocomplete="off" placeholder="이름을 입력해 보세요">
     </div>
     <a class="btn btn-primary" id="hero-cta" href="https://forms.gle/wo9VbVuPv19Yo7f88" target="_blank" rel="noopener">지원서 작성하기 · 3분</a>
@@ -363,12 +367,29 @@
     <div class="stat"><b>격주 토</b><span>오후 모임</span></div>
   </div>
 
+  <!-- majors -->
+  <section class="block" id="majors">
+    <div class="reveal">
+      <p class="eyebrow">FOR EVERY MAJOR</p>
+      <h2>전공별로 이렇게 써요</h2>
+      <p class="desc">코딩 실력이 아니라 <b>내 전공 지식</b>이 무기예요. 예를 들면 이런 걸 직접 만들어요.</p>
+    </div>
+    <div class="majors reveal">
+      <div class="major"><div class="mh">경영·경제</div><ul><li>엑셀 넣으면 매출 대시보드</li><li>재무비율·손익 계산기</li></ul></div>
+      <div class="major"><div class="mh">마케팅·광고</div><ul><li>카드뉴스 문구 생성기</li><li>이벤트 랜딩페이지</li></ul></div>
+      <div class="major"><div class="mh">공대·자연</div><ul><li>실험 데이터 그래프</li><li>공식 계산기·단위 변환기</li></ul></div>
+      <div class="major"><div class="mh">인문·사회</div><ul><li>논문·기사 요약기</li><li>인용·참고문헌 정리</li></ul></div>
+      <div class="major"><div class="mh">예체능·디자인</div><ul><li>포트폴리오 사이트</li><li>작업물 갤러리 페이지</li></ul></div>
+      <div class="major all"><div class="mh">모든 학과 과제</div><ul><li>강의자료 넣으면 퀴즈</li><li>조별과제 일정·역할 정리</li></ul></div>
+    </div>
+  </section>
+
   <!-- demos -->
   <section class="block" id="demo">
     <div class="reveal">
       <p class="eyebrow">DEMO</p>
       <h2>말로는 안 믿기실 테니까</h2>
-      <p class="desc">운영진이 이 커리큘럼대로 직접 만들어 배포한 서비스예요.<br><b>2회차면 이 정도는 직접 만들어요.</b> 눌러서 써보세요.</p>
+      <p class="desc">과제·학교생활에 바로 쓰는 도구들이에요. 운영진이 이 커리큘럼대로 직접 만들었어요.<br><b>2회차면 이 정도는 직접 만들어요.</b> 눌러서 써보세요.</p>
     </div>
 
     <a class="demo reveal" href="https://vibe-code-tawny.vercel.app/" target="_blank" rel="noopener">
@@ -430,17 +451,17 @@
   <!-- curriculum -->
   <section class="block" id="curriculum">
     <div class="reveal">
-      <p class="eyebrow">CURRICULUM</p>
-      <h2>6회차 온보딩</h2>
-      <p class="desc">AI 도구를 하나씩 배우는 게 아니라, <b>내 아이디어 하나를 진짜 서비스로</b> 키워요.</p>
+      <p class="eyebrow">SYLLABUS</p>
+      <h2>강의계획서 · 6회</h2>
+      <p class="desc">AI 도구를 하나씩 배우는 게 아니라, <b>내 과제와 전공에 쓰는 도구</b>를 직접 만들어요.</p>
       <div class="cap">매 회차 90분 <span class="chip">시연 10</span><span class="chip">실습 60</span><span class="chip">공유 15</span><span class="chip">과제 안내 5</span></div>
     </div>
     <ol class="timeline">
-      <li class="reveal"><span class="node">1회</span><div class="body"><div class="t">아이디어를 첫 화면으로</div><div class="s">내 서비스의 얼굴이 될 배포된 페이지</div></div></li>
-      <li class="reveal"><span class="node">2회</span><div class="body"><div class="t">무료 AI를 심장으로 <span class="tag">내 AI 서비스 완성</span></div><div class="s">AI가 실제로 작동하는 내 서비스</div></div></li>
-      <li class="reveal"><span class="node">3회</span><div class="body"><div class="t">진짜 사용자를 위한 다듬기</div><div class="s">남이 써도 안 깨지는 완성도 있는 v1</div></div></li>
-      <li class="reveal"><span class="node">4회</span><div class="body"><div class="t">데이터로 똑똑하게 <span class="tag opt">선택 심화</span></div><div class="s">데이터·기능이 확장된 서비스</div></div></li>
-      <li class="reveal"><span class="node">5회</span><div class="body"><div class="t">완성으로 몰아가기 <span class="tag">학교 섞인 팀</span></div><div class="s">팀 리뷰로 마무리된 서비스</div></div></li>
+      <li class="reveal"><span class="node">1회</span><div class="body"><div class="t">말로 만드는 첫 도구</div><div class="s">내 이름으로 배포된 첫 웹 도구</div></div></li>
+      <li class="reveal"><span class="node">2회</span><div class="body"><div class="t">AI 붙이기 <span class="tag">과제 활용</span></div><div class="s">강의자료 넣으면 요약·퀴즈 내주는 도구</div></div></li>
+      <li class="reveal"><span class="node">3회</span><div class="body"><div class="t">데이터를 차트로</div><div class="s">엑셀·설문 데이터로 보고서용 차트·대시보드</div></div></li>
+      <li class="reveal"><span class="node">4회</span><div class="body"><div class="t">전공 트랙 실습 <span class="tag">트랙 선택</span></div><div class="s">경영·마케팅 / 공대 / 인문·사회 / 예체능 중 골라 내 전공 맞춤 도구</div></div></li>
+      <li class="reveal"><span class="node">5회</span><div class="body"><div class="t">섞여서 만들기 <span class="tag">학교·전공 섞인 팀</span></div><div class="s">팀 프로젝트로 완성한 서비스</div></div></li>
       <li class="reveal final"><span class="node">6회</span><div class="body"><div class="t">데모데이, 다 같이 발표</div><div class="s">배포 링크 + 발표 경험 + 네트워크</div></div></li>
     </ol>
   </section>
@@ -500,6 +521,10 @@
     </div>
     <div class="faqs reveal">
       <details class="faq">
+        <summary>개발 전공이 아니어도 되나요?</summary>
+        <p>네. 오히려 비전공자를 위해 만든 모임이에요. 4회차에는 경영·마케팅, 공대, 인문·사회, 예체능 중 내 전공 트랙을 골라 실습해요.</p>
+      </details>
+      <details class="faq">
         <summary>진짜 코딩 아예 몰라도 되나요?</summary>
         <p>네. 첫 모임부터 AI가 코드를 대신 짜줍니다. 여러분은 '무엇을 만들지'만 생각하면 돼요. 오히려 코딩을 몰라도 편견 없이 잘 시작합니다.</p>
       </details>
@@ -532,7 +557,7 @@
 
   <!-- final cta -->
   <section class="final-cta reveal" id="apply">
-    <p class="k">수료증 말고, 서비스 링크가 남는 6번의 모임</p>
+    <p class="k">수료증 말고, 내 전공에 쓰는 도구가 남는 6번의 모임</p>
     <h2>마음 정했다면</h2>
     <p>준비물은 노트북, 그리고 만들고 싶은 것 하나.<br>선착순이라 정원이 차면 일찍 마감돼요.</p>
     <a class="btn btn-primary" href="https://forms.gle/wo9VbVuPv19Yo7f88" target="_blank" rel="noopener">지원서 작성하기 · 3분</a>
@@ -560,39 +585,18 @@
 <script>
   document.documentElement.classList.add('js');
 
-  // decorative barcode on the badge
-  (function () {
-    var w = [2,1,3,1,1,2,1,3,2,1,1,2,3,1,2,1,1,3,1,2,2,1,3,1,1,2,1,1,3,2,1,2,1,3,1,1,2,1,2,3,1,1,2,1,3,1,2,1];
-    var x = 0, out = '', dark = true;
-    for (var i = 0; i < w.length && x < 210; i++) {
-      var ww = w[i] * 2;
-      if (dark) out += '<rect x="' + x + '" y="0" width="' + ww + '" height="26"/>';
-      x += ww; dark = !dark;
-    }
-    var el = document.getElementById('bars');
-    el.setAttribute('viewBox', '0 0 ' + x + ' 26');
-    el.innerHTML = '<g fill="#0E1B3D">' + out + '</g>';
-  })();
-
-  // type your name onto the ID badge
+  // type your name onto the registration card
   (function () {
     var input = document.getElementById('name-input');
-    var nameEl = document.getElementById('badge-name');
-    var noEl = document.getElementById('badge-no');
+    var nameEl = document.getElementById('reg-name');
+    var stamp = document.getElementById('stamp');
     var cta = document.getElementById('hero-cta');
-    var badge = document.getElementById('badge');
-    var swingTimer;
     input.addEventListener('input', function () {
       var name = input.value.trim();
-      nameEl.textContent = name || 'YOUR NAME';
-      var h = 0;
-      for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 997;
-      noEl.textContent = 'NO. 2026-' + String(name ? (h % 900) + 100 : 1).padStart(3, '0');
-      cta.textContent = name ? name + '님 사원증 받으러 가기 →' : '지원서 작성하기 · 3분';
-      clearTimeout(swingTimer);
-      swingTimer = setTimeout(function () {
-        badge.classList.remove('swing'); void badge.offsetWidth; badge.classList.add('swing');
-      }, 250);
+      nameEl.textContent = name || '이름을 입력해 보세요';
+      nameEl.classList.toggle('filled', !!name);
+      stamp.classList.toggle('on', !!name);
+      cta.textContent = name ? name + '님, 수강신청 하러 가기 →' : '지원서 작성하기 · 3분';
     });
   })();
 
