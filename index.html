@@ -241,6 +241,16 @@
   .ph-h b{ font-size:17px; font-weight:900; letter-spacing:-.03em; }
   .ph-h small{ font-size:12.5px; font-weight:700; color:var(--muted); }
   .get.wide{ margin-top:10px; }
+  .ph-note{ margin-top:8px; font-size:13px; font-weight:600; color:var(--muted); line-height:1.5; }
+  .ph-note b{ color:var(--blue); font-weight:800; }
+  .fors{ margin-top:16px; display:grid; gap:10px; }
+  @media (min-width:760px){ .fors{ grid-template-columns:1fr 1fr; } }
+  .for{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
+  .for .who{ font-size:15.5px; font-weight:900; letter-spacing:-.03em; line-height:1.35; }
+  .for .why{ margin-top:5px; font-size:13.5px; font-weight:600; color:var(--muted); line-height:1.55; }
+  .for.pro{ border:1.5px solid var(--blue); background:var(--blue-soft); }
+  .for .badge{ display:inline-block; margin-bottom:6px; font-size:11.5px; font-weight:800; color:#fff; background:var(--blue); border-radius:999px; padding:2px 9px 3px; }
+  .fors-foot{ margin-top:10px; font-size:13px; font-weight:600; color:var(--muted); }
   .get .gs{ margin-top:6px; font-size:13px; font-weight:600; color:var(--muted); line-height:1.5; }
   .offers{ margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   @media (min-width:760px){ .offers{ grid-template-columns:repeat(4,1fr); } }
@@ -507,7 +517,7 @@
     <div class="reveal">
       <p class="eyebrow">WHAT YOU GET</p>
       <h2>기초부터 내 서비스 배포까지,<br>운영진이 같이 만들어요</h2>
-      <p class="desc">코딩 몰라도 괜찮아요. 기초 4번으로 만드는 법을 익히고, 그다음엔 <b>내가 만들고 싶은 걸</b> 직접 만들어서 발표·배포해요. 정해진 종강일 없이 내 서비스가 나올 때까지 함께해요.</p>
+      <p class="desc">코딩 몰라도 괜찮아요. 기초 4번으로 만드는 법을 익히고, 그다음엔 <b>내가 만들고 싶은 걸</b> 직접 만들어서 발표·배포해요. 개인 프로젝트는 보통 4~6주, 내 서비스가 나올 때까지 함께해요.</p>
     </div>
     <div class="phase reveal">
       <div class="ph-h"><span class="ph-n">STEP 1</span><b>기초 실습 4회</b><small>회차마다 하나씩 완성</small></div>
@@ -517,9 +527,10 @@
         <div class="get"><span class="gn">3회</span><div class="gt">엑셀·설문 데이터로 보고서용 차트</div><div class="gu">→ 레포트·발표 자료에</div></div>
         <div class="get"><span class="gn">4회</span><div class="gt">내 전공 맞춤 도구</div><div class="gu">→ 전공 과제에 바로</div></div>
       </div>
+      <p class="ph-note">코딩 경험이 있다면 <b>경험자 트랙</b> — 기초는 건너뛰고 1회차부터 바로 개인 프로젝트를 시작해요.</p>
     </div>
     <div class="phase reveal">
-      <div class="ph-h"><span class="ph-n">STEP 2</span><b>개인 프로젝트</b><small>기간 자유 · 혼자 또는 팀</small></div>
+      <div class="ph-h"><span class="ph-n">STEP 2</span><b>개인 프로젝트</b><small>보통 4~6주 · 혼자 또는 팀</small></div>
       <div class="get wide"><div class="gt">내가 만들고 싶은 서비스를 운영진과 1:1로 기획하고 만들어요</div><div class="gs">1·2기는 과제 정리 도구, 온라인 요가 사이트처럼 각자 원하는 걸 만들었어요.</div><div class="gu">→ 학교·전공 섞인 팀으로 같이 만들어도 돼요</div></div>
     </div>
     <div class="phase reveal">
@@ -531,6 +542,21 @@
       <div class="help"><b>내 전공</b><span>경영·공대·인문·예체능, 내 전공 과제에 맞춰 만들어요</span></div>
       <div class="help"><b>취준</b><span>내 손으로 만든 서비스 링크와 발표 경험이 남아요</span></div>
     </div>
+  </section>
+
+  <!-- for you: who this fits best -->
+  <section class="block" id="for">
+    <div class="reveal">
+      <p class="eyebrow">FOR YOU</p>
+      <h2>이런 분께 특히 추천해요</h2>
+    </div>
+    <div class="fors reveal">
+      <div class="for"><div class="who">취업 준비하는 비전공 3·4학년</div><div class="why">자소서·면접에서 "AI 써봤어요" 대신 "제가 만든 서비스예요"라고 링크를 보여줄 수 있어요.</div></div>
+      <div class="for"><div class="who">포트폴리오가 필요한 예체능·디자인 전공</div><div class="why">내 작업물을 보여줄 포트폴리오 사이트를 직접 만들어 배포해요.</div></div>
+      <div class="for"><div class="who">만들고 싶은 건 있는데 시작이 막막한 분</div><div class="why">아이디어 하나만 들고 오세요. 기획부터 배포까지 운영진과 1:1로 같이 해요.</div></div>
+      <div class="for pro"><span class="badge">경험자 트랙</span><div class="who">코딩은 해봤는데 혼자선 끝까지 못 가본 분</div><div class="why">기초는 건너뛰고 1회차부터 바로 개인 프로젝트. 더 큰 서비스를 목표로 운영진과 1:1로 만들어요.</div></div>
+    </div>
+    <p class="fors-foot reveal">물론 1·2학년도, 어떤 전공도 환영해요. 과제·시험용 도구부터 시작하면 돼요.</p>
   </section>
 
   <!-- mentoring: what the operators do + why trust them -->
@@ -723,7 +749,7 @@
     <div class="reveal">
       <p class="eyebrow">SYLLABUS</p>
       <h2>3기 강의계획서</h2>
-      <p class="desc">기초 4회로 만드는 법을 익히고, <b>개인 프로젝트</b>로 내가 만들고 싶은 서비스를 운영진과 함께 만들어 <b>데모데이</b>에서 발표·배포해요. 정해진 종강일은 없어요. 기초 회차마다 15~30분짜리 과제가 있어요.</p>
+      <p class="desc">기초 4회로 만드는 법을 익히고, <b>개인 프로젝트</b>로 내가 만들고 싶은 서비스를 운영진과 함께 만들어 <b>데모데이</b>에서 발표·배포해요. 개인 프로젝트는 보통 4~6주예요. 기초 회차마다 15~30분짜리 과제가 있고, 코딩 경험자는 경험자 트랙으로 기초를 건너뛰고 바로 프로젝트를 시작해요.</p>
       <div class="cap">매 회차 90분 <span class="chip">시연 10</span><span class="chip">실습 60</span><span class="chip">공유 15</span><span class="chip">과제 안내 5</span></div>
     </div>
     <ol class="timeline">
@@ -731,7 +757,7 @@
       <li class="reveal"><span class="node">2회</span><div class="body"><div class="t">AI 붙이기 <span class="tag">과제 활용</span></div><div class="s">강의자료 넣으면 요약·퀴즈 내주는 도구</div><div class="hw">방학 과제 · 내 전공 자료로 직접 테스트</div></div></li>
       <li class="reveal"><span class="node">3회</span><div class="body"><div class="t">데이터를 차트로</div><div class="s">엑셀·설문 데이터로 보고서용 차트·대시보드</div><div class="hw">방학 과제 · 내 전공 데이터 준비 (실험값·설문·매출 등)</div></div></li>
       <li class="reveal"><span class="node">4회</span><div class="body"><div class="t">전공 트랙 실습 <span class="tag">트랙 선택</span></div><div class="s">경영·마케팅 / 공대 / 인문·사회 / 예체능 중 골라 내 전공 맞춤 도구</div><div class="hw">방학 과제 · 주변 1명에게 써보게 하고 피드백 받기</div></div></li>
-      <li class="reveal"><span class="node">PJ</span><div class="body"><div class="t">개인 프로젝트 <span class="tag">기간 자유</span></div><div class="s">내가 만들고 싶은 서비스를 정해 운영진 1:1 멘토링으로 기획하고 만들어요 · 혼자 또는 학교·전공 섞인 팀으로</div><div class="hw">정기 모임은 계속 · 막히면 운영진이 바로 같이 해결</div></div></li>
+      <li class="reveal"><span class="node">PJ</span><div class="body"><div class="t">개인 프로젝트 <span class="tag">보통 4~6주</span></div><div class="s">내가 만들고 싶은 서비스를 정해 운영진 1:1 멘토링으로 기획하고 만들어요 · 혼자 또는 학교·전공 섞인 팀으로</div><div class="hw">정기 모임은 계속 · 막히면 운영진이 바로 같이 해결</div></div></li>
       <li class="reveal final"><span class="node">DEMO</span><div class="body"><div class="t">데모데이</div><div class="s">완성한 서비스 발표 + 실제 링크로 배포 · 포트폴리오·자소서에 쓰기</div></div></li>
     </ol>
   </section>
@@ -804,7 +830,7 @@
       <div class="row"><span class="k">대상</span><span>수도권 대학(원) 재학·휴학생 누구나 (전공·경험 무관)</span></div>
       <div class="row"><span class="k">인원</span><span>15명 내외</span></div>
       <div class="row"><span class="k">발표</span><span>2027년 1월 2일(토) 최종 합격 발표 · 개별 문자</span></div>
-      <div class="row"><span class="k">기간</span><span>1월 시작 · 기초 4회 → 개인 프로젝트 → 데모데이 (내 서비스 배포까지) · 평일 오후, 가능한 요일 기준으로 조를 나눠 조별 요일에 모여요</span></div>
+      <div class="row"><span class="k">기간</span><span>1월 시작 · 기초 4회 → 개인 프로젝트(보통 4~6주) → 데모데이 (내 서비스 배포까지) · 코딩 경험자는 경험자 트랙으로 바로 프로젝트 · 평일 오후, 가능한 요일 기준으로 조를 나눠 조별 요일에 모여요</span></div>
       <div class="row"><span class="k">장소</span><span>강남 · 홍대 · 신도림 등 스터디룸</span></div>
       <div class="row"><span class="k">비용</span><span>회비 없음 · 스터디룸 대여비만 참석자 1/n · 개인 AI 구독</span></div>
       <div class="row"><span class="k">준비물</span><span>노트북, 만들고 싶은 것 하나</span></div>
@@ -827,6 +853,10 @@
         <p>네. 첫 모임부터 AI가 코드를 대신 짜줍니다. 여러분은 '무엇을 만들지'만 생각하면 돼요. 오히려 코딩을 몰라도 편견 없이 잘 시작합니다.</p>
       </details>
       <details class="faq">
+        <summary>코딩 경험이 있으면 너무 쉽지 않을까요?</summary>
+        <p>경험자 트랙이 있어요. 기초 실습은 건너뛰고 1회차부터 바로 개인 프로젝트를 시작해요. 모임에는 같이 나와서 더 큰 서비스를 목표로 운영진과 1:1로 만들어요. 전화 인터뷰 때 편한 쪽으로 정하면 돼요.</p>
+      </details>
+      <details class="faq">
         <summary>AI 구독은 꼭 필요한가요?</summary>
         <p>원활한 실습을 위해 권장하지만, 수업에서 무료 도구·무료 API도 함께 다룹니다.</p>
       </details>
@@ -844,11 +874,11 @@
       </details>
       <details class="faq">
         <summary>지금 지원하면 언제부터 참여하나요?</summary>
-        <p>3기는 1월에 시작해요. 기초 4회로 만드는 법을 익힌 다음, 각자 만들고 싶은 서비스를 개인 프로젝트로 만들어 데모데이에서 발표·배포해요. 정해진 종강일 없이 내 서비스가 배포될 때까지 함께해요. 모임은 평일 오후, 지원서에 적어주신 가능한 요일을 기준으로 조를 나눠 조별로 맞는 요일에 모여요. 모집은 12월 31일(목)에 마감하고, 최종 발표는 1월 2일(토)예요.</p>
+        <p>3기는 1월에 시작해요. 기초 4회로 만드는 법을 익힌 다음, 각자 만들고 싶은 서비스를 개인 프로젝트로 만들어 데모데이에서 발표·배포해요. 개인 프로젝트는 보통 4~6주 걸리고, 내 서비스가 배포될 때까지 함께해요. 모임은 평일 오후, 지원서에 적어주신 가능한 요일을 기준으로 조를 나눠 조별로 맞는 요일에 모여요. 모집은 12월 31일(목)에 마감하고, 최종 발표는 1월 2일(토)예요.</p>
       </details>
       <details class="faq">
         <summary>시간 부담이 크지 않나요?</summary>
-        <p>기초 4회는 회차마다 15~30분짜리 과제가 있는 정도예요. 개인 프로젝트는 각자 속도에 맞춰 진행하고, 막히면 운영진이 바로 같이 풀어줘요. 알바나 여행 일정은 지원서에 적어주시면 조 나눌 때 반영해요.</p>
+        <p>기초 4회는 회차마다 15~30분짜리 과제가 있는 정도예요. 개인 프로젝트는 보통 4~6주, 각자 속도에 맞춰 진행하고 막히면 운영진이 바로 같이 풀어줘요. 알바나 여행 일정은 지원서에 적어주시면 조 나눌 때 반영해요.</p>
       </details>
     </div>
   </section>
