@@ -17,6 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F54FF'/%3E%3Cpath d='M22 14 L22 46 L30 39 L35.5 51 L41 48.5 L35.5 37 L46.5 37 Z' fill='%23fff' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&text=%28%EC%9D%B4%EA%B2%8C%20%EB%90%98%EB%84%A4%ED%98%84%ED%83%80%EC%98%B4%29&display=swap">
 <style>
   :root{
     --navy:#0E1B3D; --navy-2:#16244F; --blue:#2F54FF; --blue-2:#8FA2FF; --blue-soft:#EEF2FF;
@@ -183,6 +184,23 @@
   .hnote{ margin-top:10px; font-size:12.5px; color:var(--muted); font-weight:500; line-height:1.6; }
 
   /* why different + real use */
+  .vs{ margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .vp{ position:relative; border-radius:16px; overflow:hidden; background:#BACEE0; color:var(--navy); display:flex; flex-direction:column; }
+  .vp-bar{ display:flex; justify-content:space-between; align-items:center; gap:4px; background:#fff; padding:7px 8px; }
+  .vp-tag{ font-size:12.5px; font-weight:900; color:#fff; padding:3px 8px 4px; border-radius:8px; white-space:nowrap; }
+  .vp.good .vp-tag{ background:var(--blue); } .vp.bad .vp-tag{ background:#E5484D; }
+  .vp-time{ font-size:10.5px; font-weight:800; color:var(--muted); white-space:nowrap; }
+  .vp-msgs{ flex:1; padding:9px 8px 74px; display:flex; flex-direction:column; gap:6px; }
+  .vp-me{ align-self:flex-end; max-width:94%; background:#FEE500; border-radius:12px 3px 12px 12px; padding:6px 9px 7px; font-size:12px; font-weight:700; line-height:1.42; }
+  .vp-ai{ align-self:flex-start; max-width:96%; background:#fff; border-radius:3px 12px 12px 12px; padding:6px 9px 7px; font-size:12px; font-weight:600; line-height:1.45; }
+  .vp-file{ align-self:flex-end; background:#fff; border-radius:7px; padding:3px 7px 4px; font-size:10.5px; font-weight:800; white-space:nowrap; }
+  .vp-file i{ font-style:normal; font-size:8.5px; font-weight:900; color:#fff; background:#E5484D; border-radius:3px; padding:1px 3px; margin-right:3px; }
+  .vp-cap{ position:absolute; bottom:42px; font-family:"Black Han Sans",var(--sans,sans-serif); font-size:22px; line-height:1; transform:rotate(-7deg); white-space:nowrap; }
+  .vp.good .vp-cap{ left:8px; color:#FFE14D; text-shadow:2px 0px 0 var(--navy),-2px 0px 0 var(--navy),0px 2px 0 var(--navy),0px -2px 0 var(--navy),2px 2px 0 var(--navy),-2px -2px 0 var(--navy),2px -2px 0 var(--navy),-2px 2px 0 var(--navy); }
+  .vp.bad .vp-cap{ left:8px; color:#fff; text-shadow:2px 0px 0 #FF4F9A,-2px 0px 0 #FF4F9A,0px 2px 0 #FF4F9A,0px -2px 0 #FF4F9A,2px 2px 0 #FF4F9A,-2px -2px 0 #FF4F9A,2px -2px 0 #FF4F9A,-2px 2px 0 #FF4F9A; }
+  .vp-res{ position:absolute; left:0; right:0; bottom:0; height:32px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; color:#fff; }
+  .vp.good .vp-res{ background:var(--blue); } .vp.bad .vp-res{ background:#E5484D; }
+  @media (min-width:560px){ .vs{ gap:12px; } .vp-me, .vp-ai{ font-size:14px; } .vp-file{ font-size:12px; } .vp-tag{ font-size:15px; } .vp-time{ font-size:12px; } .vp-msgs{ padding:12px 12px 92px; gap:8px; } .vp-cap{ font-size:30px; bottom:54px; } .vp-res{ height:40px; font-size:17px; } }
   .chat{ margin-top:14px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px; }
   .chat-top{ display:flex; align-items:center; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--line); font-size:13px; font-weight:800; }
   .chat-top em{ margin-left:auto; font-style:normal; font-size:11.5px; font-weight:800; color:var(--blue); background:var(--blue-soft); padding:3px 8px 4px; border-radius:999px; white-space:nowrap; }
@@ -577,9 +595,32 @@
   <section class="block" id="diff">
     <div class="reveal">
       <p class="eyebrow">WHY DIFFERENT</p>
-      <h2>똑같은 AI인데<br>왜 이렇게 다를까</h2>
+      <h2>남이 쓰면 1초컷,<br>내가 쓰면 밤샘컷</h2>
     </div>
-    <p class="desc reveal">프롬프트 한 줄 문제가 아니에요. <b>운영진이 실제로 과제하는 방법</b>으로 보여드릴게요.</p>
+    <div class="vs reveal" role="img" aria-label="남이 쓰면: 강의자료를 같이 주고 지난번 양식대로 해달라고 해서 보고서 3쪽이 바로 완성, 1초컷. 내가 쓰면: 과제 보고서 써줘라고만 해서 뻔한 답만 반복, 새벽까지 다시 써달라고 해서 밤샘컷.">
+      <div class="vp good">
+        <div class="vp-bar"><span class="vp-tag">남이 쓰면</span><span class="vp-time">오후 2:10</span></div>
+        <div class="vp-msgs">
+          <span class="vp-file"><i>PDF</i>강의자료_7주차</span>
+          <div class="vp-me">지난번 양식 그대로, 근거는 강의자료에서</div>
+          <div class="vp-ai"><b>보고서 3쪽 완성 ✓</b><br>항목별 근거 표까지</div>
+          <div class="vp-me">와 미쳤다</div>
+        </div>
+        <span class="vp-cap">(이게 되네)</span>
+        <div class="vp-res">⚡ 1초컷</div>
+      </div>
+      <div class="vp bad">
+        <div class="vp-bar"><span class="vp-tag">내가 쓰면</span><span class="vp-time">새벽 3:47</span></div>
+        <div class="vp-msgs">
+          <div class="vp-me">과제 보고서 써줘</div>
+          <div class="vp-ai">물론이죠! 😊 현대 사회에서 마케팅은 매우 중요합니다. 첫째, 마케팅은 중요합니다…</div>
+          <div class="vp-me">다시 써줘 (17번째)</div>
+        </div>
+        <span class="vp-cap">(현타 옴)</span>
+        <div class="vp-res">🌙 밤샘컷</div>
+      </div>
+    </div>
+    <p class="desc reveal">똑같은 AI인데 왜 이렇게 다를까요? 차이는 실력이 아니라 <b>'시키는 법'</b>이에요. 운영진이 실제로 과제하는 방법으로 보여드릴게요.</p>
 
     <div class="chat reveal">
       <div class="chat-top">💬 과제 9 보고서 작성 <em>지난 과제 대화에서 이어서</em></div>
